@@ -1,0 +1,96 @@
+{
+  "name": "Maria Santos",
+  "headline": "Office Administrator",
+  "target": {
+    "job_title": "Office Administrator",
+    "keywords": ["office administration", "scheduling", "data entry", "Microsoft Excel", "Microsoft Outlook", "customer service", "invoicing", "filing", "phone etiquette", "attention to detail", "organizational skills", "QuickBooks", "multitasking", "confidentiality", "record keeping"]
+  },
+  "contact": ["587-555-0147", "maria.santos@email.com", "Calgary, AB"],
+  "summary": "Organized, detail-focused professional seeking an Office Administrator role, bringing 6 years of customer service and 3 years supervising a busy retail front store. Experienced in scheduling, record keeping, cash handling and data entry in Microsoft Excel, with QuickBooks training and a calm, professional manner with customers.",
+  "experience": [
+    {
+      "title": "Shift Supervisor",
+      "organization": "Shoppers Drug Mart",
+      "location": "Calgary, AB",
+      "start": "May 2022",
+      "end": "Present",
+      "bullets": [
+        "Supervise 8-12 front-store staff per shift in a location processing about 600 transactions daily",
+        "Built and manage the weekly staff schedule for 22 employees in Microsoft Excel, reducing last-minute shift gaps by about 70%",
+        "Created a filing system for returns and refund records, resulting in zero errors on the most recent head-office audit",
+        "Balance and reconcile approximately $8,000 in cash at closing, maintaining accurate daily records with strict confidentiality",
+        "Resolve escalated customer concerns, refunds and pricing disputes with patience and attention to detail",
+        "Trained 15 new cashiers on procedures, customer service standards and point-of-sale (POS) systems",
+        "Communicate with head office through Microsoft Outlook, handling reports and multitasking during peak periods"
+      ]
+    },
+    {
+      "title": "Cashier",
+      "organization": "Shoppers Drug Mart",
+      "location": "Calgary, AB",
+      "start": "May 2021",
+      "end": "May 2022",
+      "bullets": [
+        "Provided front-counter customer service across cash, lottery and post office counters; promoted to supervisor within one year",
+        "Answered and directed store phone calls using professional phone etiquette"
+      ]
+    },
+    {
+      "title": "Server",
+      "organization": "Denny's",
+      "location": "Calgary, AB",
+      "start": "September 2019",
+      "end": "April 2021",
+      "bullets": [
+        "Served about 30 tables per weekend shift while taking phone takeout orders, consistently ranking in the top 3 servers for tips"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Church Fundraiser Bake Sale (Organizer)",
+      "tech": "",
+      "link": "",
+      "start": "2023",
+      "end": "2024",
+      "bullets": [
+        "Coordinated volunteers and tracked donations in a spreadsheet for two annual fundraisers, raising $3,200 total"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "credential": "Certificate, Bookkeeping Basics",
+      "school": "Bow Valley College",
+      "location": "Calgary, AB",
+      "start": "",
+      "end": "June 2025",
+      "details": ["Covered invoicing, accounts payable/receivable and QuickBooks"]
+    },
+    {
+      "credential": "High School Diploma",
+      "school": "Bishop McNally High School",
+      "location": "Calgary, AB",
+      "start": "",
+      "end": "2019",
+      "details": []
+    }
+  ],
+  "certifications": [
+    { "name": "First Aid & CPR", "issuer": "Canadian Red Cross", "date": "2024" },
+    { "name": "ProServe", "issuer": "AGLC", "date": "2019" }
+  ],
+  "skills": [
+    { "category": "Software & Tools", "items": "Microsoft Excel, Microsoft Outlook, Microsoft Word, QuickBooks, point-of-sale (POS) systems" },
+    { "category": "Office & Admin", "items": "Office administration, scheduling, data entry (60 WPM), filing, record keeping, invoicing, cash handling" },
+    { "category": "Professional Skills", "items": "Customer service, phone etiquette, attention to detail, organizational skills, multitasking, confidentiality, staff training" },
+    { "category": "Languages Spoken", "items": "English (fluent), Tagalog (fluent)" }
+  ],
+  "awards": [
+    { "name": "Store Manager's Award", "issuer": "Shoppers Drug Mart", "date": "2024" }
+  ],
+  "volunteer": [],
+  "section_order": ["summary", "experience", "education", "certifications", "skills", "projects", "awards"],
+  "section_titles": { "projects": "Volunteer & Community Projects" },
+  "style": { "font": "Calibri", "body_size": 10.5, "margin_top_bottom": 0.5, "margin_sides": 0.75 }
+}

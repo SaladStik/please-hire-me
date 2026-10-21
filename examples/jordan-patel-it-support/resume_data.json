@@ -1,0 +1,98 @@
+{
+  "name": "Jordan Patel",
+  "headline": "IT Support Analyst",
+  "target": {
+    "job_title": "IT Support Analyst",
+    "keywords": ["Active Directory", "Microsoft 365", "Windows 10/11", "ticketing system", "ServiceNow", "Intune", "troubleshooting", "hardware imaging", "VPN", "customer service", "documentation", "PowerShell", "ITIL", "networking", "Azure AD"]
+  },
+  "contact": ["403-555-0182", "jordan.patel@email.com", "Calgary, AB", "linkedin.com/in/jordanpatel-it"],
+  "summary": "IT Support Analyst with 2.5 years of hands-on support across multi-site organizations. Experienced with Microsoft 365, Azure AD, Intune and Active Directory, and known for clear communication with non-technical users. Automated device onboarding with PowerShell, cutting setup time from 4 hours to 45 minutes.",
+  "experience": [
+    {
+      "title": "IT Support Technician",
+      "organization": "Northline Dental Group",
+      "location": "Calgary, AB",
+      "start": "March 2024",
+      "end": "Present",
+      "bullets": [
+        "Support 180 users across 12 clinic sites, resolving about 35 tickets per week in ServiceNow on a two-person IT team",
+        "Automated new-device onboarding with a PowerShell script, reducing laptop setup from 4 hours to 45 minutes",
+        "Enrolled 160 Windows 11 devices in Microsoft Intune within 3 months, standardizing policies and updates",
+        "Diagnosed recurring VPN drops at 3 clinics to faulty router firmware and coordinated the fix, ending repeat tickets",
+        "Led MFA rollout training for front-desk staff and wrote step-by-step documentation used across all sites",
+        "Administer user accounts and licences in Microsoft 365, Azure AD and on-premises Active Directory"
+      ]
+    },
+    {
+      "title": "Help Desk Technician (Co-op)",
+      "organization": "City Tech Services",
+      "location": "Calgary, AB",
+      "start": "May 2023",
+      "end": "February 2024",
+      "bullets": [
+        "Handled about 25 calls and tickets daily for small-business clients while maintaining a 95% customer satisfaction score",
+        "Performed hardware imaging and Windows 10 deployments, plus printer and network setup for new client offices",
+        "Resolved account, password and Microsoft 365 issues through Active Directory and the M365 admin center"
+      ]
+    },
+    {
+      "title": "Sales Associate",
+      "organization": "Best Buy",
+      "location": "Calgary, AB",
+      "start": "June 2021",
+      "end": "April 2023",
+      "bullets": [
+        "Advised customers on laptops and networking equipment, ranking in the store's top 10% for protection-plan sales one quarter",
+        "Covered the Geek Squad check-in counter, documenting device issues and setting customer expectations"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Home Lab",
+      "tech": "Proxmox, Active Directory, WireGuard, Pi-hole",
+      "link": "",
+      "start": "2024",
+      "end": "Present",
+      "bullets": [
+        "Run a Proxmox server hosting a test Active Directory domain, Pi-hole DNS filtering and a WireGuard VPN to practise networking and identity management"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "credential": "Diploma, Information Technology - Network Systems (Honours)",
+      "school": "Southern Alberta Institute of Technology (SAIT)",
+      "location": "Calgary, AB",
+      "start": "September 2021",
+      "end": "April 2023",
+      "details": ["Relevant coursework: Windows Server Administration, Networking, Scripting"]
+    }
+  ],
+  "certifications": [
+    { "name": "ITIL 4 Foundation", "issuer": "PeopleCert", "date": "Expected March 2027" },
+    { "name": "Microsoft 365 Fundamentals (MS-900)", "issuer": "Microsoft", "date": "November 2024" },
+    { "name": "CompTIA A+", "issuer": "CompTIA", "date": "January 2023" }
+  ],
+  "skills": [
+    { "category": "Microsoft & Identity", "items": "Microsoft 365, Azure AD (Entra ID), Active Directory, Intune, Windows 10/11, macOS" },
+    { "category": "Support & Service", "items": "Troubleshooting, ticketing system (ServiceNow), hardware imaging, ITIL practices, documentation, user training" },
+    { "category": "Networking", "items": "TCP/IP, DNS, DHCP, VPN (WireGuard, site-to-site), Wi-Fi" },
+    { "category": "Scripting", "items": "PowerShell, Python (basic)" },
+    { "category": "Professional", "items": "Customer service, clear communication with non-technical users, self-starter" },
+    { "category": "Languages", "items": "English (fluent), Gujarati (fluent)" }
+  ],
+  "awards": [],
+  "volunteer": [
+    {
+      "title": "Volunteer Tech Helper",
+      "organization": "Bow Valley Seniors' Centre",
+      "location": "Calgary, AB",
+      "start": "2022",
+      "end": "Present",
+      "bullets": ["Help seniors set up phones, email and video calls at monthly drop-in sessions"]
+    }
+  ],
+  "section_order": ["summary", "experience", "projects", "education", "certifications", "skills", "volunteer"],
+  "style": { "font": "Calibri", "body_size": 10.5, "margin_top_bottom": 0.5, "margin_sides": 0.75 }
+}

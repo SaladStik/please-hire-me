@@ -1,0 +1,102 @@
+{
+  "name": "",
+  "headline": "",
+  "target": {
+    "job_title": "",
+    "keywords": []
+  },
+  "contact": [
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "summary": "",
+  "experience": [
+    {
+      "title": "",
+      "organization": "",
+      "location": "",
+      "start": "",
+      "end": "",
+      "bullets": [
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "",
+      "tech": "",
+      "link": "",
+      "start": "",
+      "end": "",
+      "bullets": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "education": [
+    {
+      "credential": "",
+      "school": "",
+      "location": "",
+      "start": "",
+      "end": "",
+      "details": []
+    }
+  ],
+  "certifications": [
+    {
+      "name": "",
+      "issuer": "",
+      "date": ""
+    }
+  ],
+  "skills": [
+    {
+      "category": "Software & Tools",
+      "items": ""
+    },
+    {
+      "category": "Job-Specific Skills",
+      "items": ""
+    },
+    {
+      "category": "Professional Skills",
+      "items": ""
+    },
+    {
+      "category": "Languages Spoken",
+      "items": ""
+    }
+  ],
+  "awards": [
+    {
+      "name": "",
+      "issuer": "",
+      "date": ""
+    }
+  ],
+  "volunteer": [],
+  "section_order": [
+    "summary",
+    "experience",
+    "projects",
+    "education",
+    "certifications",
+    "skills",
+    "awards",
+    "volunteer"
+  ],
+  "style": {
+    "font": "Calibri",
+    "body_size": 10.5,
+    "margin_top_bottom": 0.5,
+    "margin_sides": 0.75
+  }
+}

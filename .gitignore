@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+~$*
+# personal resume data (keep the examples)
+/resume_data*.json
+/Resume_*.docx
