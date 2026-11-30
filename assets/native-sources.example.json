@@ -1,0 +1,50 @@
+[
+  {
+    "provider": "amazon",
+    "company": "Amazon",
+    "query": "software intern",
+    "max_jobs": 100,
+    "max_pages": 3,
+    "page_size": 25,
+    "source_url": "https://www.amazon.jobs/en/search?base_query=software+intern"
+  },
+  {
+    "provider": "native",
+    "company": "Google",
+    "search_url": "https://www.google.com/about/careers/applications/jobs/results/?q=software%20intern&target_level=INTERN_AND_APPRENTICE",
+    "job_url_pattern": "^https://www\\.google\\.com/about/careers/applications/jobs/results/\\d+-[^/?#]+",
+    "max_jobs": 20,
+    "max_pages": 3,
+    "title_selector": ".DkhPwc h2.p1N2lc",
+    "location_selector": ".DkhPwc .r0wTof",
+    "next_selector": "a[aria-label=\"Go to next page\"]"
+  },
+  {
+    "provider": "native",
+    "company": "Meta",
+    "search_url": "https://www.metacareers.com/jobsearch/?q=software%20intern",
+    "job_url_pattern": "^https://www\\.metacareers\\.com/profile/job_details/\\d+/?",
+    "max_jobs": 20,
+    "max_pages": 3
+  },
+  {
+    "provider": "native",
+    "company": "Apple",
+    "search_url": "https://jobs.apple.com/en-us/search?search=software&sort=relevance&team=internships-STDNT-INTRN",
+    "job_url_pattern": "^https://jobs\\.apple\\.com/en-us/details/\\d+(?:-\\d+)?/[^/?#]+",
+    "max_jobs": 20,
+    "max_pages": 3,
+    "title_selector": "#jobdetails-postingtitle",
+    "location_selector": "#jobdetails-joblocation",
+    "next_selector": "button[aria-label=\"Next Page\"]"
+  },
+  {
+    "provider": "native",
+    "company": "Netflix",
+    "search_url": "https://explore.jobs.netflix.net/careers?query=interns",
+    "job_url_pattern": "^https://explore\\.jobs\\.netflix\\.net/careers/job/\\d+",
+    "embedded_url_key": "canonicalPositionUrl",
+    "max_jobs": 20,
+    "max_pages": 3
+  }
+]

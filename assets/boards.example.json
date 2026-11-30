@@ -1,0 +1,104 @@
+[
+  {
+    "provider": "greenhouse",
+    "company": "Stripe",
+    "token": "stripe",
+    "source_url": "https://stripe.com/careers/search"
+  },
+  {
+    "provider": "greenhouse",
+    "company": "Databricks",
+    "token": "databricks",
+    "source_url": "https://www.databricks.com/company/careers/open-positions"
+  },
+  {
+    "provider": "greenhouse",
+    "company": "MongoDB",
+    "token": "mongodb",
+    "source_url": "https://www.mongodb.com/company/careers/see-jobs"
+  },
+  {
+    "provider": "greenhouse",
+    "company": "Cloudflare",
+    "token": "cloudflare",
+    "source_url": "https://www.cloudflare.com/careers/jobs/"
+  },
+  {
+    "provider": "greenhouse",
+    "company": "Figma",
+    "token": "figma",
+    "source_url": "https://www.figma.com/careers/"
+  },
+  {
+    "provider": "greenhouse",
+    "company": "Airbnb",
+    "token": "airbnb",
+    "source_url": "https://boards-api.greenhouse.io/v1/boards/airbnb"
+  },
+  {
+    "provider": "greenhouse",
+    "company": "Roblox",
+    "token": "roblox",
+    "source_url": "https://boards-api.greenhouse.io/v1/boards/roblox"
+  },
+  {
+    "provider": "greenhouse",
+    "company": "Reddit",
+    "token": "reddit",
+    "source_url": "https://boards-api.greenhouse.io/v1/boards/reddit"
+  },
+  {
+    "provider": "greenhouse",
+    "company": "Pinterest",
+    "token": "pinterest",
+    "source_url": "https://boards-api.greenhouse.io/v1/boards/pinterest"
+  },
+  {
+    "provider": "greenhouse",
+    "company": "Robinhood",
+    "token": "robinhood",
+    "source_url": "https://boards-api.greenhouse.io/v1/boards/robinhood"
+  },
+  {
+    "provider": "greenhouse",
+    "company": "Duolingo",
+    "token": "duolingo",
+    "source_url": "https://boards-api.greenhouse.io/v1/boards/duolingo"
+  },
+  {
+    "provider": "lever",
+    "company": "Palantir",
+    "token": "palantir",
+    "source_url": "https://www.palantir.com/careers/open-positions/"
+  },
+  {
+    "provider": "greenhouse",
+    "company": "Anthropic",
+    "token": "anthropic",
+    "source_url": "https://boards-api.greenhouse.io/v1/boards/anthropic"
+  },
+  {
+    "provider": "ashby",
+    "company": "OpenAI",
+    "token": "openai",
+    "source_url": "https://openai.com/careers/search/"
+  },
+  {
+    "provider": "ashby",
+    "company": "Snowflake",
+    "token": "snowflake",
+    "source_url": "https://careers.snowflake.com/us/en"
+  },
+  {
+    "provider": "greenhouse",
+    "company": "Datadog",
+    "token": "datadog",
+    "source_url": "https://boards-api.greenhouse.io/v1/boards/datadog"
+  },
+  {
+    "provider": "greenhouse",
+    "company": "Coinbase",
+    "token": "coinbase",
+    "source_url": "https://boards-api.greenhouse.io/v1/boards/coinbase"
+  }
+]

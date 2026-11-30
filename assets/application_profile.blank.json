@@ -1,0 +1,17 @@
+{
+  "name": "",
+  "sources": [],
+  "availability": {"term": "", "earliest_start": null},
+  "answers": [
+    {"labels": ["First Name", "Given name"], "value": ""},
+    {"labels": ["Last Name", "Family name", "Surname"], "value": ""},
+    {"labels": ["Full Name", "Name"], "value": ""},
+    {"labels": ["Email", "Email address"], "value": ""},
+    {"labels": ["Phone", "Phone number"], "value": ""},
+    {"labels": ["City", "Current city"], "value": ""},
+    {"labels": ["Country", "Country of residence"], "value": ""},
+    {"labels": ["LinkedIn", "LinkedIn Profile", "LinkedIn URL"], "value": ""},
+    {"labels": ["GitHub", "GitHub URL"], "value": ""},
+    {"labels": ["Website", "Portfolio"], "value": ""}
+  ]
+}

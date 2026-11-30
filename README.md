@@ -1,6 +1,72 @@
 # please hire me 🙏
 
-**ATS-optimized resumes for literally anyone.** Developer, cashier, line cook, nurse, electrician, parent going back to work. Hand it a job posting and some answers, and get back a clean `.docx` that applicant tracking systems actually parse, plus a report telling you exactly what's missing.
+Build simple Word resumes from verified facts, or run a personal job application worker. The worker reads employer career sites, checks eligibility with Claude, selects relevant existing resume content, and fills and submits supported application forms in Chromium.
+
+## Personal application worker
+
+`python -m jobpilot run` is a real submission command. Once configured, it does not ask for approval for each application. `preview` stops before form submission. `watch` repeats while the process remains running; it is not a hosted service or an installed background scheduler.
+
+### Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m playwright install chromium
+mkdir -p .jobpilot
+cp -n assets/application_profile.blank.json .jobpilot/profile.json
+cp -n assets/resume_data.blank.json .jobpilot/master_resume.json
+cp -n assets/jobpilot.example.json jobpilot.local.json
+```
+
+Fill the private profile with your factual application answers, and the master resume with your real experience. Copy desired source objects from `assets/boards.example.json` into the configuration's `boards` array and from `assets/native-sources.example.json` into `sources`. Set your role, location and internship-term filters. Set `eligibility_model` to a Claude model available to your account and provide `ANTHROPIC_API_KEY` in your environment. Optional `resume_model` and `browser.navigation_model` select Claude models for resume selection and ambiguous navigation. Credentials, private profiles, state and generated applications are gitignored.
+
+```bash
+python -m jobpilot check
+python -m jobpilot discover
+python -m jobpilot preview
+python -m jobpilot run
+python -m jobpilot status
+python -m jobpilot watch --interval-minutes 120
+```
+
+The CLI expects `jobpilot.local.json` in the current directory; use `--config /path/to/config.json` before the command to override it. Paths inside the config resolve relative to that file. `run --job-id ID` restricts a run to one discovered job.
+
+### Career sources
+
+| Source | How listings are read |
+| --- | --- |
+| Google, Meta, Apple | Their actual rendered career search and job pages |
+| Netflix | Canonical job URLs published by its career app, followed in Chromium |
+| Amazon | Public JSON behind Amazon's own careers search, including pagination |
+| Greenhouse, Lever, Ashby employers | Public, company-specific job feeds |
+
+Native connectors have bounded page/job limits, documented in each source object. They are not an exhaustive internet search. Selectors and career systems change; source failures are reported instead of counted as zero available jobs. Model scores never substitute for live source data. Original posting dates, repost/update dates, and first discovery time are separate fields. Discovery refreshes before a batch so previously observed closed roles are not selected from history alone.
+
+On November 29, 2026, read-only checks retrieved Amazon's full bounded search and at least one real listing each from Google, Meta, Apple and Netflix. Those checks verify discovery access, not candidate eligibility or successful submission to those employers.
+
+### Automatic decisions and applications
+
+Claude's eligibility check compares the posting with saved availability, education, experience and application facts. It returns eligible, ineligible or needs review, with source quotations checked against the supplied text. It can still make semantic mistakes; this is a conservative filter, not proof of eligibility. Foreign work authorization, exact availability, and mandatory requirements are not inferred from nationality or willingness to relocate.
+
+Tailoring selects and orders existing bullets and projects. Claude returns source indices; generated wording and new claims cannot enter the resume. Names, dates, employers, education and skill claims remain unchanged. This preserves factual wording but does not check whether the original master is truthful. The renderer writes a separate JSON/DOCX version per job and content hash.
+
+The browser fills exact saved answer labels, selects matching options, uploads the resume, follows supported application controls and clicks Submit. Optional consent is not invented. Unknown required questions, account logins, CAPTCHAs, unsupported controls, PDF-only uploads and ambiguous pages are queued as blocked. It does not solve CAPTCHAs or bypass logins. An optional `browser.storage_state` file can supply a session previously saved from a login you performed yourself.
+
+Successful submissions require newly visible confirmation text on the application page or a trusted frame. Receipts include the job URL, exact resume, action trace and screenshots. A click without clear confirmation is uncertain, never automatically retried. SQLite claims prevent duplicate attempts and enforce the daily attempt cap in the configured timezone. The cap includes eligibility checks that lead to blocked outcomes. Interrupted attempts stay reserved. Blocked/failed records currently require deliberate state review before requeueing; automatic retries are intentionally absent.
+
+`preview` can still send data to websites that autosave typed answers or uploads; it specifically prevents the worker's final form submission. Keep previews to intended employers. Native sites requiring accounts or custom application controls may need further adapters. This first version has not been validated by sending applications to Google, Meta, Amazon, Apple or Netflix.
+
+### Verification
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+Tests exercise actual Chromium against a disposable local employer site, including multipart uploads, multi-step forms, final POST, preview behavior, missing answers, uncertain confirmation, prompt-injection text and duplicate prevention. Native discovery tests cover real browser extraction, pagination, login/error pages and source dates. They never send applications to employers.
+
+## Resume generator
 
 Works three ways:
 - **As a Claude skill.** Drop this folder in as a skill and just say "make me a resume" (or "make my mom a resume"). Claude asks the questions, writes the bullets, runs the checks and hands you the file.
@@ -45,10 +111,10 @@ The `--check` report then tells you:
 
 | Check | Why it matters |
 |---|---|
-| **Keyword match %** against the posting, plus the exact missing keywords | The #1 thing ATS rank on |
-| Target job title in your headline or summary | Exact title matches rank higher |
+| **Literal keyword coverage** against the supplied terms, plus missing words | A writing aid, not an ATS score or hiring prediction |
+| Target job title in your headline or summary | Helps a reader understand the intended role when accurate |
 | Weak openers ("Responsible for", "Helped") | Recruiters skim for action and results |
-| Bullets with no numbers | Numbers are what make experience believable |
+| Bullets with no numbers | Prompts for available evidence; never a reason to invent measurements |
 | Non-standard dates | ATS misread "03/21" or "now" |
 | Too long, overly long bullets, duplicates, keyword stuffing | Readability, and not looking like a bot |
 | Missing email or phone | Surprisingly common |
