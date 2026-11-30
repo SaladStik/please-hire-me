@@ -6,3 +6,12 @@ venv/
 # personal resume data (keep the examples)
 /resume_data*.json
 /Resume_*.docx
+.jobpilot/
+jobpilot.local.json
+.env
+.env.*
+!.env.example
+.pytest_cache/
+*.egg-info/
+build/
+dist/

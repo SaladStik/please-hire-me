@@ -1,9 +1,9 @@
 """
-Generic ATS resume generator.
+Plain-layout resume generator with literal keyword coverage checks.
 
 All resume content lives in a JSON data file, so the same script builds a resume
 for anyone. The layout is single-column, plain text, standard section names and
-fonts, which is what applicant-tracking systems parse most reliably.
+fonts. The checker is a writing aid, not a prediction of ATS ranking.
 
 Usage
     python resume_generator.py --blank                 # writes a blank resume_data.json to the current folder
@@ -120,9 +120,7 @@ class Builder:
             '<w:pBdr {}><w:bottom w:val="single" w:sz="6" w:space="1" w:color="000000"/></w:pBdr>'.format(nsdecls("w"))))
 
     def entry(self, title, org="", dates="", location=""):
-        # ATS-standard two-line entry: the title alone on line 1, then
-        # "Organization | Location | Start - End" on line 2. Keeping the title on
-        # its own line stops parsers from merging it with the employer name.
+        # Keep job title and employer/date information on separate visible lines.
         p = self.para(before=38, after=0, line=230)
         self.run(p, title, size=self.body, bold=True)
         meta = " | ".join(x for x in (org, location, dates) if x)
@@ -216,28 +214,23 @@ def build(data):
                     items = ", ".join(items)
                 if items.strip():
                     b.labeled(s.get("category", "Skills"), items)
-    # Document properties: some ATS and recruiters' search tools index these.
+    # Describe the candidate's document, never hide job-posting keywords in it.
     cp = b.doc.core_properties
     cp.author = data.get("name", "")
     cp.title = f'{data.get("name", "")} - Resume' + (f' - {data["headline"]}' if data.get("headline") else "")
-    cp.subject = data.get("target", {}).get("job_title", "") or data.get("headline", "")
-    cp.keywords = ", ".join(data.get("target", {}).get("keywords", []))
+    cp.subject = data.get("headline", "")
+    cp.keywords = ""
     cp.comments = ""
     return b.doc
 
 
 def resume_text(data):
-    parts = [data.get("headline", ""), data.get("summary", "")]
-    for sec in ("experience", "projects", "volunteer"):
-        for j in data.get(sec, []):
-            parts += [j.get("title", ""), j.get("name", ""), j.get("tech", "")] + j.get("bullets", [])
-    for ed in data.get("education", []):
-        parts += [ed.get("credential", "")] + ed.get("details", [])
-    for s in data.get("skills", []):
-        it = s.get("items", "")
-        parts.append(", ".join(it) if isinstance(it, list) else it)
-    parts += [c.get("name", "") for c in data.get("certifications", [])]
-    return " ".join(parts).lower()
+    """Return the visible document text, respecting section_order and titles.
+
+    build() does not call the checker, so rendering here cannot recurse. This
+    keeps keyword coverage tied to what the applicant will actually upload.
+    """
+    return "\n".join(p.text for p in build(data).paragraphs).lower()
 
 
 MONTH_YEAR = re.compile(r"^(Jan(uary)?|Feb(ruary)?|Mar(ch)?|Apr(il)?|May|June?|July?|Aug(ust)?|Sep(t(ember)?)?|Oct(ober)?|Nov(ember)?|Dec(ember)?) \d{4}$|^\d{4}$|^Present$|^Expected [A-Z][a-z]+ \d{4}$", re.I)
@@ -259,23 +252,22 @@ def check(data):
     summary = data.get("summary", "")
     if summary and len(summary.split()) > 70:
         warn.append(f"Summary is {len(summary.split())} words; aim for 30-60.")
-    bullets = [x.strip() for sec in ("experience", "projects", "volunteer") for j in data.get(sec, []) for x in j.get("bullets", []) if x.strip()]
+    shown = data.get("section_order") or DEFAULT_SECTION_ORDER
+    bullets = [x.strip() for sec in ("experience", "projects", "volunteer") if sec in shown for j in data.get(sec, []) for x in j.get("bullets", []) if x.strip()]
     for x in bullets:
         low = x.lower().strip()
         if low.startswith(WEAK_STARTS):
             warn.append(f'Weak opener, start with a strong verb instead: "{x[:60]}..."')
         if len(x) > 200:
             warn.append(f'Bullet over 200 characters, split or trim: "{x[:60]}..."')
-    if bullets and not any(re.search(r"\d", x) for x in bullets):
-        warn.append("No numbers in any bullet; add at least a few measurable results (%, $, counts, time saved).")
-    # Keyword match against the target posting (the biggest ATS ranking factor)
+    # Literal coverage only: different employers use different screening rules.
     target = data.get("target", {})
-    kws = [k for k in target.get("keywords", []) if k.strip()]
+    kws = list(dict.fromkeys(k.strip().lower() for k in target.get("keywords", []) if k.strip()))
     if kws:
         text = resume_text(data)
         missing = [k for k in kws if re.search(r"(?<![a-z0-9])" + re.escape(k.lower()) + r"(?![a-z0-9])", text) is None]
         hit = len(kws) - len(missing)
-        warn.append(f"Keyword match: {hit}/{len(kws)} ({round(100 * hit / len(kws))}%) of the posting's keywords appear.")
+        warn.append(f"Literal keyword coverage: {hit}/{len(kws)} ({round(100 * hit / len(kws))}%) appear in the visible document; this is not an ATS score.")
         if missing:
             warn.append("Missing keywords (add the ones that are true for you, in a bullet or Skills): " + ", ".join(missing))
         for k in kws:
@@ -286,7 +278,7 @@ def check(data):
         warn.append("No target keywords set. Paste the job posting's key skills into target.keywords for a match report.")
     tt = target.get("job_title", "").strip().lower()
     if tt and tt not in (data.get("headline", "") + " " + data.get("summary", "")).lower():
-        warn.append(f'Target title "{target["job_title"]}" is not in your headline or summary; ATS rank exact title matches higher.')
+        warn.append(f'Target title "{target["job_title"]}" is not in your headline or summary. Describe your actual experience; do not claim a title you have not held.')
     for sec in ("experience", "projects", "education", "volunteer"):
         for j in data.get(sec, []):
             for f in ("start", "end"):
@@ -297,7 +289,7 @@ def check(data):
     if words > 900:
         warn.append(f"About {words} words; likely more than 2 pages. Trim older or less relevant bullets.")
     if len(data.get("skills", [])) == 0:
-        warn.append("No Skills section; ATS match a lot of keywords from it.")
+        warn.append("No Skills section; consider listing relevant skills you actually have.")
     seen = set()
     for x in bullets:
         if x in seen:
@@ -337,7 +329,7 @@ def interview():
         d["experience"].append({
             "title": ask("  Job title"), "organization": ask("  Company"), "location": ask("  Location"),
             "start": ask("  Start (e.g. June 2023)"), "end": ask("  End (or Present)"),
-            "bullets": ask_list("  What did you do, improve, handle or achieve? Lead with an action verb, include numbers (customers, $, %, time)"),
+            "bullets": ask_list("  What did you do, build, improve or achieve? Include numbers only when you know they are accurate"),
         })
     d["projects"] = []
     while ask("\nAdd a project (school, volunteer, personal, side business)? (y/n)", "n").lower().startswith("y"):
@@ -397,7 +389,7 @@ def main(argv):
     data = json.loads(path.read_text(encoding="utf-8"))
     warnings = check(data)
     for w in warnings:
-        print("ATS tip:", w)
+        print("Resume check:", w)
     if "--check" in argv:
         return
     out = save(build(data), data, path.resolve())

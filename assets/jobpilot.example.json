@@ -1,0 +1,25 @@
+{
+  "profile": ".jobpilot/profile.json",
+  "master_resume": ".jobpilot/master_resume.json",
+  "state_dir": ".jobpilot",
+  "timezone": "America/Edmonton",
+  "daily_limit": 5,
+  "eligibility_model": null,
+  "resume_model": null,
+  "policy": {
+    "include_title_regex": ["(?i)(software|developer|\\bswe\\b).*\\b(intern(ship)?s?|co[- ]?op)\\b", "(?i)\\b(intern(ship)?s?|co[- ]?op)\\b.*(software|developer|\\bswe\\b)"],
+    "exclude_title_regex": ["(?i)senior|staff|principal|manager|director"],
+    "allow_any_location": false,
+    "location_terms": ["Canada"],
+    "required_text_regex": [],
+    "exclude_text_regex": []
+  },
+  "boards": [],
+  "sources": [],
+  "browser": {
+    "headless": true,
+    "max_steps": 15,
+    "navigation_model": null,
+    "allowed_hosts": ["boards.greenhouse.io", "job-boards.greenhouse.io", "jobs.lever.co", "jobs.eu.lever.co", "jobs.ashbyhq.com"]
+  }
+}
